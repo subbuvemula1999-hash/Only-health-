@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-title" content="ONLY FIRST HEALTH" />
+  <meta name="application-name" content="ONLY FIRST HEALTH" />
+  <title>ONLY FIRST HEALTH – ఆపదలో ఫస్ట్ గుర్తుకొచ్చే పేరు</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-light: #fee2e2;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; line-height: 1.5; }
+
+    /* Splash / Welcome Brand Screen */
+    #splashScreen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(145deg, #991b1b, #dc2626, #0f766e);
+      color: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+      transition: opacity 0.4s ease;
+    }
+    #splashScreen.hide { opacity: 0; pointer-events: none; }
+    .splash-logo { font-size: 3.4rem; margin-bottom: 10px; }
+    .splash-title { font-size: 1.75rem; font-weight: 900; letter-spacing: 0.8px; }
+    .splash-sub { font-size: 0.98rem; font-weight: 700; margin-top: 6px; opacity: 0.95; }
+
+    /* Top SOS Header */
+    header.top-sos-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.28);
+    }
+    .brand h1 { font-size: 1.02rem; font-weight: 900; letter-spacing: 0.4px; }
+    .brand p { font-size: 0.72rem; opacity: 0.96; font-weight: 700; }
+    .top-sos-btn {
+      background: #fff; color: var(--red-dark); border: none;
+      padding: 8px 14px; border-radius: 20px; font-weight: 900;
+      font-size: 0.86rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .back-btn {
+      background: var(--primary-light); color: var(--primary); border: none;
+      padding: 8px 13px; border-radius: 10px; font-weight: 800; font-size: 0.85rem;
+      cursor: pointer; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Top SOS Action Box */
+    .sos-box {
+      background: linear-gradient(135deg, #fff5f5, #fee2e2);
+      border: 2px solid #fca5a5; border-radius: 18px;
+      padding: 14px; text-align: center; margin-bottom: 14px;
+    }
+    .sos-big-btn {
+      width: 100%; padding: 15px; border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #ef4444, #b91c1c);
+      color: #fff; border: 2px solid #fff; font-size: 1.15rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(185, 28, 28, 0.32);
+    }
+    .sos-big-btn:active { transform: scale(0.98); }
+
+    .quick-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+
+    .countdown-box {
+      display: none; margin-top: 10px; background: #fff;
+      border: 2px solid var(--red); border-radius: 12px; padding: 12px;
+    }
+    .countdown-num { font-size: 1.85rem; font-weight: 900; color: var(--red-dark); }
+
+    /* 4 Core Goal Buttons Grid */
+    .four-goals-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+    }
+    .goal-btn {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 14px 12px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.1s;
+    }
+    .goal-btn:active { transform: scale(0.98); }
+    .goal-btn.danger-goal { border: 2px solid #fca5a5; background: #fff7f7; }
+    .goal-icon { font-size: 1.7rem; }
+    .goal-title { font-size: 0.93rem; font-weight: 900; color: var(--text); }
+    .goal-sub { font-size: 0.74rem; color: var(--muted); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 800; color: var(--text);
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .badge {
+      background: var(--primary-light); color: var(--primary);
+      font-size: 0.73rem; font-weight: 800; padding: 3px 9px; border-radius: 20px;
+    }
+    .badge-primary {
+      background: var(--amber-light); color: #92400e;
+      font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 12px;
+    }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 12px; font-weight: 800;
+      font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 5px; text-decoration: none;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .btn-sm { padding: 6px 8px; font-size: 0.76rem; border-radius: 8px; }
+    .btn-full { width: 100%; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin: 8px 0 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 0.9rem; background: #fff;
+    }
+    textarea { min-height: 75px; resize: vertical; }
+
+    .item-box {
+      background: #f8fafc; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 11px; margin-top: 8px; font-size: 0.84rem;
+    }
+    .item-box.primary-card { border-color: #f59e0b; background: #fffbeb; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    .status-bar {
+      padding: 9px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; margin-top: 8px;
+    }
+    .status-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .status-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .preview-box {
+      background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 10px;
+      padding: 10px; font-size: 0.82rem; white-space: pre-wrap; margin-top: 8px; text-align: left;
+    }
+
+    footer {
+      text-align: center; font-size: 0.82rem; font-weight: 900; color: var(--primary);
+      margin-top: 16px; padding: 10px 0;
+    }
+
+    /* Fixed 3-Button Bottom Floor Bar */
+    nav.floor-3 {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: #ffffff; border-top: 1.5px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 7px 6px 10px; box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
+    }
+    .floor-btn {
+      background: none; border: none; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.76rem; font-weight: 800; color: var(--muted); cursor: pointer; padding: 4px;
+    }
+    .floor-btn.active { background: var(--primary-light); color: var(--primary); }
+    .floor-btn span { font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- 1.5s Brand Identity Splash -->
+  <div id="splashScreen" onclick="this.classList.add('hide')">
+    <div class="splash-logo">🏥🚨</div>
+    <div class="splash-title">ONLY FIRST HEALTH</div>
+    <div class="splash-sub">ఆపద వచ్చినప్పుడు ఫస్ట్ గుర్తుకొచ్చే పేరు<br/>మీ ఆరోగ్యం మా మొదటి ప్రాధాన్యత.</div>
+  </div>
+
+  <!-- TOP SOS BAR -->
+  <header class="top-sos-bar">
+    <div class="brand">
+      <h1>🏥 ONLY FIRST HEALTH</h1>
+      <p>ఆపదలో ఫస్ట్ హెల్త్ • మీ ఆరోగ్యం మా మొదటి ప్రాధాన్యత.</p>
+    </div>
+    <button class="top-sos-btn" onclick="triggerTopSos()">🚨 ఆపద SOS</button>
+  </header>
+
+  <div class="container">
+
+    <!-- Top SOS Action & Countdown Box -->
+    <div class="sos-box" id="topSosSection">
+      <button class="sos-big-btn" onclick="startSosCountdown()">🚨 ఆపద వచ్చిందా? వెంటనే SOS నొక్కండి</button>
+      <div class="quick-strip">
+        <button class="btn btn-red btn-sm" onclick="call112Confirm()">📞 112 పోలీస్/SOS</button>
+        <a href="tel:108" class="btn btn-primary btn-sm">🚑 108 అంబులెన్స్</a>
+        <button class="btn btn-soft btn-sm" onclick="getLiveLocation()">📍 నా లొకేషన్</button>
+      </div>
+      <div id="topLocStatus" class="status-bar status-warn" style="display:none;"></div>
+
+      <div class="countdown-box" id="sosCountdownBox">
+        <div style="font-weight:800; color:var(--red-dark);">ONLY FIRST HEALTH – SOS పంపడానికి 5 సెకన్ల నిర్ధారణ...</div>
+        <div class="countdown-num" id="sosCountdownNum">5</div>
+        <button class="btn btn-dark btn-full" onclick="cancelSosCountdown()">✖️ పొరపాటున నొక్కాను – రద్దు చేయండి</button>
+      </div>
+
+      <div id="sosDispatchBox" style="display:none; margin-top:10px; text-align:left;">
+        <div id="sosDispatchStatus" class="status-bar status-warn">సందేశం సిద్ధమైంది</div>
+        <div class="preview-box" id="sosMessagePreview"></div>
+        <div id="sosTargetsBox"></div>
+      </div>
+    </div>
+
+    <!-- ================= HOME VIEW (4 MAIN GOAL BUTTONS) ================= -->
+    <div id="homeView" class="view active">
+      <div class="four-goals-grid">
+        <button class="goal-btn danger-goal" onclick="openGoal('selfSaveView')">
+          <span class="goal-icon">🚨</span>
+          <span class="goal-title">1. ఆపదలో నన్ను కాపాడు</span>
+          <span class="goal-sub">నా వివరాలు, బ్లడ్ గ్రూప్, లొకేషన్ & 112</span>
+        </button>
+
+        <button class="goal-btn" onclick="openGoal('saveOthersView')">
+          <span class="goal-icon">🤝</span>
+          <span class="goal-title">2. ఉన్న వాళ్ళని కాపాడు</span>
+          <span class="goal-sub">కుటుంబం/ఇతరుల కాంటాక్టులు (1–20) & సహాయం</span>
+        </button>
+
+        <button class="goal-btn" onclick="openGoal('dailyMedsView')">
+          <span class="goal-icon">💊</span>
+          <span class="goal-title">3. నాకు డైలీ మందులు</span>
+          <span class="goal-sub">రోజువారీ మందులు & తీసుకున్న ట్రాకర్</span>
+        </button>
+
+        <button class="goal-btn" onclick="openGoal('hospitalFileView')">
+          <span class="goal-icon">📁</span>
+          <span class="goal-title">4. పేషెంట్ హాస్పటల్ ఫైల్</span>
+          <span class="goal-sub">హాస్పటల్ ఫైల్ & సేవ్ చేసిన మందులు</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🏥 ONLY FIRST HEALTH – నేటి స్థితి</span><span class="badge" id="todayBadge"></span></div>
+        <div style="font-size:0.84rem; color:var(--muted);">
+          <div>👥 ఆపద కాంటాక్టులు: <strong id="sumContacts">0</strong> / 20</div>
+          <div>💊 డైలీ మందులు: <strong id="sumMeds">0</strong></div>
+          <div>📁 హాస్పటల్ ఫైల్స్: <strong id="sumFiles">0</strong></div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-whatsapp btn-full" onclick="shareAppToFamily()">📲 కుటుంబానికి ONLY FIRST HEALTH షేర్ చేయండి</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 1. ఆపదలో నన్ను కాపాడు ================= -->
+    <div id="selfSaveView" class="view">
+      <button class="back-btn" onclick="openGoal('homeView')">← హోమ్‌కు వెళ్ళండి</button>
+      <div class="card">
+        <div class="card-title"><span>🚨 1. ఆపదలో నన్ను కాపాడు</span><span class="badge">ONLY FIRST HEALTH</span></div>
+        <label>నా పూర్తి పేరు *</label>
+        <input type="text" id="myName" placeholder="మీ పేరు" oninput="saveSelfData()" />
+        <div class="grid-2">
+          <div>
+            <label>నా ఫోన్ నంబర్ *</label>
+            <input type="tel" id="myPhone" maxlength="10" placeholder="10 అంకెల నంబర్" oninput="saveSelfData()" />
+          </div>
+          <div>
+            <label>నా బ్లడ్ గ్రూప్</label>
+            <select id="myBlood" onchange="saveSelfData()">
+              <option value="">ఎంచుకోండి</option>
+              <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+        </div>
+        <label>నా నివాస చిరునామా (రాష్ట్రం, జిల్లా, మండలం, గ్రామం)</label>
+        <input type="text" id="myPlace" placeholder="ఉదా: ఆంధ్రప్రదేశ్, పశ్చిమ గోదావరి, రవికంపాడు" oninput="saveSelfData()" />
+        <label>ముఖ్యమైన ఆరోగ్య సమాచారం / అలర్జీలు</label>
+        <input type="text" id="myHealthNote" placeholder="ఉదా: BP / షుగర్ / అలర్జీ వివరాలు" oninput="saveSelfData()" />
+        <button class="btn btn-red btn-full" style="margin-top:12px;" onclick="startSosCountdown()">🚨 నాకు ఆపద వచ్చింది – వెంటనే SOS పంపు</button>
+      </div>
+    </div>
+
+    <!-- ================= 2. ఉన్న వాళ్ళని కాపాడు ================= -->
+    <div id="saveOthersView" class="view">
+      <button class="back-btn" onclick="openGoal('homeView')">← హోమ్‌కు వెళ్ళండి</button>
+
+      <div class="card">
+        <div class="card-title"><span>🤝 2. ఉన్న వాళ్ళని కాపాడు (కాంటాక్టులు)</span><span class="badge" id="cCountBadge">0 / 20</span></div>
+        <label>కాంటాక్ట్ పేరు *</label>
+        <input type="text" id="cName" placeholder="కుటుంబ సభ్యుడు / స్నేహితుడు / పొరుగువారు" />
+        <div class="grid-2">
+          <div>
+            <label>మొబైల్ నంబర్ *</label>
+            <input type="tel" id="cPhone" maxlength="10" placeholder="9876543210" />
+          </div>
+          <div>
+            <label>సంబంధం *</label>
+            <select id="cRelation">
+              <option value="కుటుంబ సభ్యుడు">కుటుంబ సభ్యుడు</option>
+              <option value="తల్లి / తండ్రి">తల్లి / తండ్రి</option>
+              <option value="భార్య / భర్త">భార్య / భర్త</option>
+              <option value="స్నేహితుడు">స్నేహితుడు</option>
+              <option value="పొరుగువారు">పొరుగువారు</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; margin-top:10px; cursor:pointer;">
+          <input type="checkbox" id="cPrimary" style="width:18px; height:18px; accent-color:#d97706;" />
+          <span>⭐ ప్రధాన కాంటాక్ట్‌గా గుర్తించండి</span>
+        </label>
+        <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="addContact()">➕ కాంటాక్ట్ సేవ్ చేయండి</button>
+        <div id="contactsList"></div>
+      </div>
+    </div>
+
+    <!-- ================= 3. నాకు డైలీ మందులు ================= -->
+    <div id="dailyMedsView" class="view">
+      <button class="back-btn" onclick="openGoal('homeView')">← హోమ్‌కు వెళ్ళండి</button>
+
+      <div class="card">
+        <div class="card-title"><span>💊 3. నాకు డైలీ మందులు</span><span class="badge">రోజువారీ</span></div>
+        <label>మందు పేరు *</label>
+        <input type="text" id="dmName" placeholder="ఉదా: BP టాబ్లెట్ / షుగర్ టాబ్లెట్" />
+        <div class="grid-2">
+          <div>
+            <label>డోస్ / మోతాదు</label>
+            <input type="text" id="dmDose" placeholder="ఉదా: 1 టాబ్లెట్" />
+          </div>
+          <div>
+            <label>సమయం</label>
+            <select id="dmTime">
+              <option value="ఉదయం (Morning)">ఉదయం (Morning)</option>
+              <option value="మధ్యాహ్నం (Afternoon)">మధ్యాహ్నం (Afternoon)</option>
+              <option value="రాత్రి (Night)">రాత్రి (Night)</option>
+              <option value="ఉదయం & రాత్రి">ఉదయం & రాత్రి</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="addDailyMed()">➕ డైలీ మందు సేవ్ చేయండి</button>
+        <div id="dailyMedsList"></div>
+      </div>
+    </div>
+
+    <!-- ================= 4. పేషెంట్ హాస్పటల్ ఫైల్ & మందులు సేవ్ ================= -->
+    <div id="hospitalFileView" class="view">
+      <button class="back-btn" onclick="openGoal('homeView')">← హోమ్‌కు వెళ్ళండి</button>
+
+      <div class="card">
+        <div class="card-title"><span>📁 4. పేషెంట్ హాస్పటల్ ఫైల్ & మందులు సేవ్</span><span class="badge">రికార్డు</span></div>
+
+        <label>పేషెంట్ పేరు *</label>
+        <input type="text" id="hfPatient" placeholder="పేషెంట్ పూర్తి పేరు" />
+
+        <div class="grid-2">
+          <div>
+            <label>హాస్పటల్ పేరు *</label>
+            <input type="text" id="hfHospital" placeholder="హాస్పటల్ పేరు" />
+          </div>
+          <div>
+            <label>డాక్టర్ పేరు / తేదీ</label>
+            <input type="text" id="hfDoctor" placeholder="ఉదా: డా. రావు / 12-12-2026" />
+          </div>
+        </div>
+
+        <label>సేవ్ చేసిన మందుల జాబితా (Prescribed Medicines)</label>
+        <textarea id="hfMeds" placeholder="హాస్పటల్ ఫైల్‌లో సేవ్ చేయాల్సిన మందుల పేర్లు, మోతాదులు రాయండి..."></textarea>
+
+        <label>రిపోర్ట్ / ట్రీట్‌మెంట్ నోట్స్</label>
+        <textarea id="hfNotes" placeholder="BP, షుగర్, ల్యాబ్ రిపోర్ట్ లేదా ముఖ్య గమనికలు..."></textarea>
+
+        <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="saveHospitalFile()">💾 హాస్పటల్ ఫైల్ & మందులు సేవ్ చేయండి</button>
+        <div id="hospitalFilesList"></div>
+      </div>
+    </div>
+
+    <footer>ONLY FIRST HEALTH – ఆపదలో ఫస్ట్ గుర్తుకొచ్చే పేరు • మీ ఆరోగ్యం మా మొదటి ప్రాధాన్యత.</footer>
+  </div>
+
+  <!-- FIXED 3-BUTTON FLOOR BAR -->
+  <nav class="floor-3">
+    <button class="floor-btn active" id="floor_home" onclick="openGoal('homeView', this)">
+      <span>🏠</span>హోమ్
+    </button>
+    <button class="floor-btn" id="floor_sos" onclick="triggerTopSos()">
+      <span>🚨</span>ఆపద SOS
+    </button>
+    <button class="floor-btn" id="floor_meds" onclick="openGoal('dailyMedsView', this)">
+      <span>💊</span>మందులు & ఫైల్
+    </button>
+  </nav>
+
+  <script>
+    setTimeout(() => {
+      const sp = document.getElementById('splashScreen');
+      if (sp) sp.classList.add('hide');
+    }, 1500);
+
+    const KEY = 'only_first_health_final_v1';
+    let app = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (!app.self) app.self = { name: '', phone: '', blood: '', place: '', note: '' };
+    if (!app.contacts) app.contacts = [];
+    if (!app.dailyMeds) app.dailyMeds = [];
+    if (!app.hospitalFiles) app.hospitalFiles = [];
+
+    let gpsLink = 'లొకేషన్ అందుబాటులో లేదు';
+    let cdTimer = null;
+    let cdSec = 5;
+
+    function saveApp() {
+      localStorage.setItem(KEY, JSON.stringify(app));
+      updateSummary();
+    }
+
+    document.getElementById('todayBadge').innerText = new Date().toLocaleDateString('te-IN');
+
+    function openGoal(viewId, floorBtn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      document.querySelectorAll('.floor-btn').forEach(b => b.classList.remove('active'));
+      if (floorBtn) {
+        floorBtn.classList.add('active');
+      } else if (viewId === 'homeView') {
+        document.getElementById('floor_home').classList.add('active');
+      } else if (viewId === 'dailyMedsView' || viewId === 'hospitalFileView') {
+        document.getElementById('floor_meds').classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerTopSos() {
+      document.querySelectorAll('.floor-btn').forEach(b => b.classList.remove('active'));
+      docume
